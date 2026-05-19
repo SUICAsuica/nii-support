@@ -3,228 +3,1310 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>nii. Support</title>
-    <meta name="description" content="nii. のサポート、プライバシー、データ削除に関する案内です。">
-    <link rel="canonical" href="https://support.n-ii.jp/">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='13' y='40' fill='white' font-family='Arial,sans-serif' font-size='22' font-weight='700'%3Enii%3C/text%3E%3C/svg%3E">
+    <title>nii. | あの動画、どこで見たっけ？</title>
+    <meta name="description" content="nii. は、ブラウザで自分だけの履歴を作るためのアプリです。okinii、nextnii、finiishで、見たページとまた見たいページを自分用に残せます。">
+    <link rel="canonical" href="https://suicasuica.github.io/nii-support/">
+    <link rel="preload" href="assets/nii-pixel-surf.jpg" as="image">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050506'/%3E%3Ctext x='13' y='40' fill='white' font-family='Arial,sans-serif' font-size='22' font-weight='800'%3Enii%3C/text%3E%3C/svg%3E">
     <style>
       :root {
         color-scheme: light;
-        --bg: #f7f8fb;
-        --panel: #ffffff;
-        --text: #111318;
-        --muted: #626a78;
-        --line: #e5e8ef;
-        --accent: #1666f5;
-        --accent-soft: #eaf1ff;
+        --ink: #0a1026;
+        --white: #ffffff;
+        --foam: #f6fbff;
+        --sky: #25b9ff;
+        --sea: #078be4;
+        --violet: #7e44ff;
+        --sun: #ffcf52;
+        --coral: #ff5f87;
+        --deep: #091a6c;
+        --muted: rgba(10, 16, 38, 0.68);
+        --line: rgba(255, 255, 255, 0.38);
+        --shadow: 0 22px 70px rgba(0, 45, 125, 0.22);
+        --pixel: 0;
       }
 
       * {
         box-sizing: border-box;
       }
 
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Yu Gothic", sans-serif;
-        background: var(--bg);
-        color: var(--text);
-        line-height: 1.75;
+        font-family: ui-rounded, -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Helvetica Neue", sans-serif;
+        background: #e8f8ff;
+        color: var(--ink);
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      body::selection {
+        background: rgba(255, 207, 82, 0.55);
       }
 
       a {
-        color: var(--accent);
+        color: inherit;
         text-decoration: none;
       }
 
-      a:hover {
-        text-decoration: underline;
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
       }
 
-      .wrap {
-        width: min(920px, calc(100% - 40px));
-        margin: 0 auto;
-      }
-
-      header {
-        padding: 40px 0 24px;
-      }
-
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-      }
-
-      .icon {
-        width: 48px;
-        height: 48px;
-        display: grid;
-        place-items: center;
-        border-radius: 14px;
-        background: #050506;
-        color: #fff;
-        font-weight: 800;
-        letter-spacing: 0;
-      }
-
-      nav {
-        display: flex;
-        gap: 20px;
-        margin-top: 22px;
-        color: var(--muted);
-        font-size: 14px;
+      .progress {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 60;
+        height: 4px;
+        background: linear-gradient(90deg, var(--sun), var(--coral), var(--violet), var(--sky));
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        box-shadow: 0 0 16px rgba(255, 255, 255, 0.7);
       }
 
       .hero {
-        padding: 46px 0 28px;
+        position: relative;
+        min-height: 100svh;
+        overflow: hidden;
+        isolation: isolate;
+        background:
+          radial-gradient(circle at 78% 14%, rgba(255, 255, 255, 0.75) 0 13%, transparent 24%),
+          linear-gradient(135deg, #8b44ff 0%, #245fff 39%, #11a5ff 72%, #25d5ff 100%);
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -3;
+        background-image: url("assets/nii-pixel-surf.jpg");
+        background-size: cover;
+        background-position: center;
+        opacity: 0.24;
+        filter: saturate(1.08) contrast(1.02);
+        transform: scale(1.04) translate3d(calc(var(--mouse-x, 0) * -12px), calc(var(--mouse-y, 0) * -10px), 0);
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background:
+          linear-gradient(90deg, rgba(114, 62, 255, 0.74) 0%, rgba(70, 94, 255, 0.46) 34%, rgba(0, 169, 255, 0.14) 64%, rgba(0, 180, 255, 0) 100%),
+          linear-gradient(180deg, rgba(8, 23, 112, 0) 58%, rgba(232, 248, 255, 0.95) 100%);
+      }
+
+      .nav {
+        position: fixed;
+        top: 22px;
+        left: 50%;
+        z-index: 50;
+        width: min(1120px, calc(100% - 32px));
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(22px) saturate(1.15);
+        box-shadow: 0 12px 36px rgba(0, 32, 100, 0.16);
+        transform: translateX(-50%);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--white);
+        font-weight: 850;
+        text-shadow: 0 1px 14px rgba(0, 0, 0, 0.28);
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        background: linear-gradient(180deg, #101010, #222222);
+        color: var(--white);
+        font-size: 19px;
+        font-weight: 900;
+        letter-spacing: 0;
+        box-shadow: inset 0 -10px 16px rgba(255, 255, 255, 0.06), 0 12px 26px rgba(0, 0, 0, 0.2);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav-links a {
+        min-height: 38px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 12px;
+        border-radius: 8px;
+        color: rgba(255, 255, 255, 0.92);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      .nav-cta {
+        background: rgba(255, 255, 255, 0.92);
+        color: #1535bb !important;
+        box-shadow: 0 8px 22px rgba(0, 31, 110, 0.16);
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 5;
+        width: min(1120px, calc(100% - 32px));
+        min-height: 100svh;
+        display: grid;
+        align-content: center;
+        margin: 0 auto;
+        padding: 104px 0 122px;
+      }
+
+      .app-icon {
+        width: clamp(104px, 13vw, 160px);
+        height: clamp(104px, 13vw, 160px);
+        display: grid;
+        place-items: center;
+        margin-bottom: clamp(24px, 4vw, 36px);
+        border-radius: 8px;
+        background: linear-gradient(180deg, #080808 0%, #202020 100%);
+        color: var(--white);
+        font-size: clamp(43px, 6vw, 74px);
+        font-weight: 950;
+        letter-spacing: 0;
+        box-shadow:
+          inset 0 -28px 32px rgba(255, 255, 255, 0.07),
+          0 24px 56px rgba(0, 0, 0, 0.25);
+        animation: iconFloat 5.8s ease-in-out infinite;
       }
 
       h1 {
-        margin: 0;
         max-width: 760px;
-        font-size: clamp(34px, 7vw, 68px);
-        line-height: 1.08;
+        margin: 0;
+        color: var(--white);
+        font-size: clamp(42px, 5.2vw, 74px);
+        font-weight: 950;
+        letter-spacing: 0;
+        line-height: 1.12;
+        text-shadow: 0 8px 36px rgba(0, 17, 92, 0.32);
+      }
+
+      .subtitle {
+        width: fit-content;
+        max-width: 100%;
+        margin: clamp(22px, 3vw, 34px) 0 0;
+        padding: 0 4px;
+        color: var(--white);
+        font-size: clamp(18px, 2.5vw, 27px);
+        font-weight: 900;
+        line-height: 1.45;
+        text-shadow: 0 5px 22px rgba(5, 20, 95, 0.28);
+      }
+
+      .subtitle .stamp {
+        display: inline-grid;
+        place-items: center;
+        min-width: 56px;
+        padding: 0 7px 2px;
+        margin: 0 2px;
+        color: var(--white);
+        background: rgba(0, 0, 0, 0.76);
+        box-shadow: 0 7px 20px rgba(0, 0, 0, 0.16);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 34px;
+      }
+
+      .button {
+        min-height: 52px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 18px;
+        border: 1px solid rgba(255, 255, 255, 0.36);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.18);
+        color: var(--white);
+        font-size: 15px;
+        font-weight: 900;
+        backdrop-filter: blur(18px);
+        box-shadow: 0 12px 30px rgba(0, 34, 120, 0.18);
+        transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        background: rgba(255, 255, 255, 0.28);
+        box-shadow: 0 16px 36px rgba(0, 34, 120, 0.24);
+      }
+
+      .button.primary {
+        background: var(--white);
+        color: #112fc4;
+      }
+
+      .pixel-stage {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      .cloud {
+        position: absolute;
+        top: 8%;
+        right: 6%;
+        width: min(34vw, 430px);
+        aspect-ratio: 1.6;
+        opacity: 0.94;
+        filter: drop-shadow(0 22px 22px rgba(48, 77, 172, 0.12));
+        animation: cloudDrift 12s ease-in-out infinite;
+      }
+
+      .cloud span {
+        position: absolute;
+        display: block;
+        border-radius: 0;
+        background: #fffdf2;
+        box-shadow:
+          24px 18px 0 #f0f7ff,
+          -22px 34px 0 #f5f2ff,
+          48px 48px 0 #dceeff;
+        image-rendering: pixelated;
+      }
+
+      .cloud span:nth-child(1) {
+        left: 5%;
+        top: 34%;
+        width: 30%;
+        height: 38%;
+      }
+
+      .cloud span:nth-child(2) {
+        left: 26%;
+        top: 12%;
+        width: 35%;
+        height: 48%;
+      }
+
+      .cloud span:nth-child(3) {
+        left: 56%;
+        top: 28%;
+        width: 34%;
+        height: 42%;
+      }
+
+      .palm {
+        position: absolute;
+        left: 42%;
+        top: 35%;
+        width: 128px;
+        height: 264px;
+        transform: translate3d(calc(var(--mouse-x, 0) * 18px), calc(var(--mouse-y, 0) * 8px), 0) rotate(-3deg);
+        transform-origin: 50% 100%;
+        opacity: 0.88;
+        animation: palmSway 4.8s ease-in-out infinite;
+      }
+
+      .palm .trunk {
+        position: absolute;
+        left: 52%;
+        bottom: 0;
+        width: 18px;
+        height: 168px;
+        background: repeating-linear-gradient(180deg, #8c5423 0 13px, #c98432 13px 24px);
+        box-shadow: inset -5px 0 rgba(43, 23, 9, 0.22);
+        transform: rotate(7deg);
+      }
+
+      .leaf {
+        position: absolute;
+        left: 50%;
+        top: 28%;
+        width: 94px;
+        height: 22px;
+        background: repeating-linear-gradient(90deg, #0c8a43 0 9px, #28c85d 9px 18px);
+        transform-origin: 0 50%;
+        filter: drop-shadow(0 6px 0 rgba(0, 80, 44, 0.28));
+      }
+
+      .leaf:nth-child(2) { transform: rotate(-72deg); }
+      .leaf:nth-child(3) { transform: rotate(-38deg); }
+      .leaf:nth-child(4) { transform: rotate(-5deg); }
+      .leaf:nth-child(5) { transform: rotate(28deg); }
+      .leaf:nth-child(6) { transform: rotate(62deg); }
+      .leaf:nth-child(7) { transform: rotate(102deg); }
+
+      .surfer {
+        position: absolute;
+        right: min(12vw, 150px);
+        top: 38%;
+        width: clamp(148px, 18vw, 260px);
+        aspect-ratio: 0.88;
+        transform: translate3d(calc(var(--mouse-x, 0) * -24px), calc(var(--mouse-y, 0) * 12px), 0);
+        filter: drop-shadow(0 30px 24px rgba(0, 54, 132, 0.32));
+        animation: surferBob 4.5s ease-in-out infinite;
+      }
+
+      .surfer .head {
+        position: absolute;
+        left: 35%;
+        top: 0;
+        width: 34%;
+        height: 22%;
+        background: #f4bd32;
+        box-shadow: inset -9px -9px 0 rgba(172, 103, 16, 0.18);
+      }
+
+      .surfer .hair {
+        position: absolute;
+        left: 30%;
+        top: -4%;
+        width: 42%;
+        height: 12%;
+        background: repeating-linear-gradient(90deg, #4b2317 0 9px, #8a3f20 9px 18px);
+      }
+
+      .surfer .glasses {
+        position: absolute;
+        left: 37%;
+        top: 8%;
+        width: 28%;
+        height: 7%;
+        background: #101010;
+        box-shadow: 20px 0 0 #101010;
+      }
+
+      .surfer .body {
+        position: absolute;
+        left: 30%;
+        top: 22%;
+        width: 44%;
+        height: 36%;
+        background: #f1b932;
+      }
+
+      .surfer .shorts {
+        position: absolute;
+        left: 28%;
+        top: 52%;
+        width: 50%;
+        height: 22%;
+        background:
+          radial-gradient(circle at 20% 35%, #ff73b7 0 8%, transparent 9%),
+          radial-gradient(circle at 66% 28%, #ffe65a 0 7%, transparent 8%),
+          radial-gradient(circle at 44% 70%, #5fffaf 0 7%, transparent 8%),
+          #d741a9;
+      }
+
+      .surfer .arm,
+      .surfer .leg {
+        position: absolute;
+        background: #f0b332;
+      }
+
+      .surfer .arm.left {
+        left: 15%;
+        top: 30%;
+        width: 20%;
+        height: 10%;
+        transform: rotate(28deg);
+      }
+
+      .surfer .arm.right {
+        right: 6%;
+        top: 31%;
+        width: 24%;
+        height: 10%;
+        transform: rotate(-22deg);
+      }
+
+      .surfer .leg.left {
+        left: 25%;
+        bottom: 17%;
+        width: 14%;
+        height: 28%;
+        transform: rotate(10deg);
+      }
+
+      .surfer .leg.right {
+        right: 22%;
+        bottom: 14%;
+        width: 14%;
+        height: 30%;
+        transform: rotate(-16deg);
+      }
+
+      .board {
+        position: absolute;
+        left: 10%;
+        bottom: 0;
+        width: 82%;
+        height: 16%;
+        border-radius: 50% 50% 42% 42%;
+        background: #fffaf0;
+        box-shadow: inset -18px -10px 0 #d3e6fb, 0 13px 0 rgba(0, 36, 114, 0.12);
+      }
+
+      .board::after {
+        content: "nii";
+        position: absolute;
+        left: 46%;
+        top: 29%;
+        color: #111111;
+        font-size: clamp(15px, 2vw, 28px);
+        font-weight: 950;
+      }
+
+      .wave {
+        position: absolute;
+        right: -8%;
+        bottom: 9%;
+        width: min(46vw, 620px);
+        aspect-ratio: 1.4;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 22% 52%, transparent 0 26%, #002775 27% 38%, #0754bd 39% 45%, #0abaff 46% 54%, #ffffff 55% 58%, transparent 59%),
+          repeating-conic-gradient(from 240deg at 24% 50%, rgba(255, 255, 255, 0.95) 0 4deg, rgba(25, 159, 239, 0.88) 4deg 8deg, rgba(5, 81, 186, 0.98) 8deg 13deg);
+        opacity: 0.94;
+        filter: drop-shadow(0 25px 26px rgba(0, 58, 135, 0.22));
+        transform: rotate(-8deg);
+        animation: wavePulse 4.8s ease-in-out infinite;
+      }
+
+      .wave::after {
+        content: "";
+        position: absolute;
+        inset: 45% 18% 20% 35%;
+        background: repeating-linear-gradient(90deg, #ffffff 0 12px, transparent 12px 24px);
+        opacity: 0.85;
+        transform: rotate(12deg);
+      }
+
+      .tile-stream {
+        position: absolute;
+        right: -4vw;
+        bottom: 4%;
+        width: min(48vw, 640px);
+        height: 55%;
+        transform: perspective(760px) rotateY(-24deg) rotateZ(-7deg);
+        transform-origin: 100% 100%;
+      }
+
+      .page-card {
+        --delay: 0s;
+        --size: 76px;
+        position: absolute;
+        width: var(--size);
+        height: calc(var(--size) * 0.68);
+        border: 3px solid #f9fbff;
+        border-radius: 4px;
+        background:
+          linear-gradient(90deg, #f93f4d 0 10px, #ffd84a 10px 20px, #4bd469 20px 30px, transparent 30px),
+          linear-gradient(180deg, rgba(7, 18, 38, 0.9) 0 13px, transparent 13px),
+          linear-gradient(135deg, var(--c1), var(--c2));
+        box-shadow: 8px 10px 0 rgba(0, 38, 115, 0.22);
+        animation: cardSurf 7.5s linear infinite;
+        animation-delay: var(--delay);
+      }
+
+      .page-card::before,
+      .page-card::after {
+        content: "";
+        position: absolute;
+        display: block;
+        background: rgba(255, 255, 255, 0.82);
+      }
+
+      .page-card::before {
+        left: 10px;
+        right: 10px;
+        bottom: 12px;
+        height: 8px;
+        box-shadow: 0 14px 0 rgba(255, 255, 255, 0.58);
+      }
+
+      .page-card::after {
+        right: 9px;
+        top: 20px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+      }
+
+      .page-card:nth-child(1) { left: 48%; top: 4%; --c1: #42d9ff; --c2: #0950d8; --delay: -1s; --size: 84px; }
+      .page-card:nth-child(2) { left: 66%; top: 12%; --c1: #ff8ad4; --c2: #7c36ff; --delay: -3.1s; }
+      .page-card:nth-child(3) { left: 32%; top: 24%; --c1: #ffe36d; --c2: #ff7144; --delay: -5.4s; --size: 68px; }
+      .page-card:nth-child(4) { left: 73%; top: 34%; --c1: #57ffb7; --c2: #07a3ef; --delay: -2.3s; --size: 92px; }
+      .page-card:nth-child(5) { left: 19%; top: 45%; --c1: #cbb7ff; --c2: #4d68ff; --delay: -6.2s; }
+      .page-card:nth-child(6) { left: 52%; top: 55%; --c1: #ff73a9; --c2: #fff05a; --delay: -4.2s; --size: 70px; }
+      .page-card:nth-child(7) { left: 4%; top: 70%; --c1: #22e2ff; --c2: #102dc8; --delay: -2.8s; --size: 88px; }
+      .page-card:nth-child(8) { left: 34%; top: 78%; --c1: #5dff8e; --c2: #0c7cdc; --delay: -7s; }
+      .page-card:nth-child(9) { left: 71%; top: 76%; --c1: #fff1a6; --c2: #ff5b8f; --delay: -1.8s; --size: 72px; }
+
+      .sea-band {
+        position: absolute;
+        left: -5vw;
+        right: -5vw;
+        bottom: -2px;
+        z-index: 1;
+        height: 25%;
+        background:
+          repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.32) 0 8px, transparent 8px 23px),
+          repeating-linear-gradient(90deg, #0ebfff 0 28px, #048cdc 28px 58px, #0a65cf 58px 82px);
+        clip-path: polygon(0 34%, 7% 28%, 18% 37%, 29% 23%, 42% 34%, 54% 20%, 67% 31%, 78% 24%, 89% 36%, 100% 22%, 100% 100%, 0 100%);
+        image-rendering: pixelated;
+        animation: seaMove 5.5s linear infinite;
+      }
+
+      .island {
+        position: absolute;
+        left: 6%;
+        bottom: 20%;
+        width: 210px;
+        height: 74px;
+        background:
+          linear-gradient(135deg, #44c05a 0 42%, transparent 43%),
+          linear-gradient(35deg, #d98b42 0 45%, transparent 46%),
+          #ffe4a4;
+        clip-path: polygon(0 76%, 18% 42%, 36% 36%, 49% 8%, 68% 39%, 86% 44%, 100% 78%, 100% 100%, 0 100%);
+        filter: drop-shadow(0 18px 0 rgba(0, 46, 104, 0.12));
+        opacity: 0.86;
+      }
+
+      .birds {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        pointer-events: none;
+      }
+
+      .bird {
+        position: absolute;
+        width: 28px;
+        height: 14px;
+        color: rgba(255, 255, 255, 0.88);
+        animation: birdFly 14s linear infinite;
+      }
+
+      .bird::before,
+      .bird::after {
+        content: "";
+        position: absolute;
+        top: 6px;
+        width: 15px;
+        height: 2px;
+        background: currentColor;
+        transform-origin: 100% 50%;
+      }
+
+      .bird::before {
+        left: 0;
+        transform: rotate(30deg);
+      }
+
+      .bird::after {
+        right: 0;
+        transform-origin: 0 50%;
+        transform: rotate(-30deg);
+      }
+
+      .bird:nth-child(1) { top: 30%; left: 42%; animation-delay: -2s; }
+      .bird:nth-child(2) { top: 44%; left: 54%; animation-delay: -8s; transform: scale(0.7); }
+      .bird:nth-child(3) { top: 58%; left: 35%; animation-delay: -12s; transform: scale(0.55); }
+
+      .scroll-cue {
+        position: absolute;
+        left: 50%;
+        bottom: 24px;
+        z-index: 6;
+        width: 34px;
+        height: 54px;
+        border: 2px solid rgba(255, 255, 255, 0.78);
+        border-radius: 999px;
+        transform: translateX(-50%);
+      }
+
+      .scroll-cue::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 10px;
+        width: 5px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--white);
+        transform: translateX(-50%);
+        animation: cue 1.4s ease-in-out infinite;
+      }
+
+      .section {
+        position: relative;
+        padding: 92px 0;
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .intro {
+        background:
+          radial-gradient(circle at 20% 8%, rgba(255, 205, 70, 0.34), transparent 26%),
+          linear-gradient(180deg, #e8f8ff, #ffffff 54%, #edf9ff);
+      }
+
+      .section-title {
+        max-width: 760px;
+        margin: 0;
+        font-size: clamp(30px, 4.6vw, 58px);
+        line-height: 1.18;
         letter-spacing: 0;
       }
 
-      .lead {
-        max-width: 680px;
-        margin: 22px 0 0;
+      .section-lead {
+        max-width: 690px;
+        margin: 18px 0 0;
         color: var(--muted);
         font-size: 18px;
       }
 
-      .grid {
+      .feature-track {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-        padding: 22px 0 48px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 40px;
       }
 
-      .card {
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 8px;
+      .feature {
+        min-height: 220px;
         padding: 22px;
+        border: 1px solid rgba(8, 54, 115, 0.1);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.76);
+        box-shadow: 0 18px 50px rgba(24, 102, 190, 0.12);
+        backdrop-filter: blur(18px);
+        transform: translateY(20px);
+        opacity: 0;
+        transition: transform 600ms ease, opacity 600ms ease;
       }
 
-      .card h2 {
-        margin: 0 0 10px;
-        font-size: 18px;
+      .feature.is-visible {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .feature-visual {
+        width: 100%;
+        height: 92px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 18px;
+        border-radius: 8px;
+        overflow: hidden;
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.22)),
+          linear-gradient(135deg, var(--sky), var(--violet));
+        position: relative;
+      }
+
+      .feature-visual::before {
+        content: "";
+        position: absolute;
+        inset: 30% -10% auto;
+        height: 60%;
+        background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.75) 0 20px, transparent 20px 44px);
+        transform: rotate(-7deg);
+      }
+
+      .feature-visual span {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: 54px;
+        height: 54px;
+        border-radius: 8px;
+        background: #111111;
+        color: var(--white);
+        font-weight: 950;
+        box-shadow: 0 12px 24px rgba(0, 20, 70, 0.2);
+      }
+
+      .feature h2 {
+        margin: 0 0 8px;
+        font-size: 22px;
         line-height: 1.35;
       }
 
-      .card p {
+      .feature p {
         margin: 0;
         color: var(--muted);
-        font-size: 14px;
+        font-size: 15px;
       }
 
-      .panel {
-        background: var(--panel);
-        border: 1px solid var(--line);
+      .flow {
+        overflow: hidden;
+        color: var(--white);
+        background:
+          radial-gradient(circle at 77% 14%, rgba(255, 255, 255, 0.34), transparent 22%),
+          linear-gradient(140deg, #081673 0%, #1538d0 42%, #02a5ea 100%);
+      }
+
+      .flow .section-lead {
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .journey {
+        position: relative;
+        min-height: 390px;
+        margin-top: 42px;
+      }
+
+      .journey-path {
+        position: absolute;
+        inset: 42px 0 auto;
+        height: 210px;
+        border: 2px dashed rgba(255, 255, 255, 0.42);
+        border-bottom: 0;
+        border-radius: 8px 8px 0 0;
+        transform: skewY(-5deg);
+      }
+
+      .browser-shot {
+        position: absolute;
+        width: min(290px, 32vw);
+        min-height: 166px;
+        padding: 12px;
+        border: 3px solid rgba(255, 255, 255, 0.84);
         border-radius: 8px;
+        background:
+          linear-gradient(180deg, rgba(5, 11, 32, 0.92) 0 32px, rgba(255, 255, 255, 0.95) 32px);
+        box-shadow: 18px 28px 0 rgba(0, 0, 0, 0.14);
+        transform: translateY(28px) rotate(var(--r));
+        opacity: 0;
+        transition: transform 700ms ease, opacity 700ms ease;
+      }
+
+      .browser-shot.is-visible {
+        transform: translateY(0) rotate(var(--r));
+        opacity: 1;
+      }
+
+      .browser-shot:nth-child(2) { left: 0; top: 20px; --r: -4deg; }
+      .browser-shot:nth-child(3) { left: 35%; top: 112px; --r: 3deg; transition-delay: 120ms; }
+      .browser-shot:nth-child(4) { right: 0; top: 44px; --r: -2deg; transition-delay: 240ms; }
+
+      .browser-shot::before {
+        content: "";
+        display: block;
+        width: 54px;
+        height: 10px;
+        margin-bottom: 24px;
+        border-radius: 8px;
+        background: linear-gradient(90deg, #ff5d61 0 10px, #ffd34e 10px 20px, #36d66e 20px 30px);
+      }
+
+      .browser-shot strong {
+        display: block;
+        color: #102047;
+        font-size: 20px;
+        line-height: 1.3;
+      }
+
+      .browser-shot span {
+        display: block;
+        width: 86%;
+        height: 9px;
+        margin-top: 14px;
+        background: rgba(17, 52, 110, 0.15);
+        box-shadow: 0 17px 0 rgba(17, 52, 110, 0.12), 0 34px 0 rgba(17, 52, 110, 0.08);
+      }
+
+      .support {
+        background: #ffffff;
+      }
+
+      .support-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 18px;
+        margin-top: 42px;
+      }
+
+      .support-card {
         padding: 28px;
-        margin-bottom: 16px;
+        border: 1px solid rgba(8, 54, 115, 0.1);
+        border-radius: 8px;
+        background: #ffffff;
+        box-shadow: var(--shadow);
       }
 
-      .panel h2 {
-        margin: 0 0 12px;
-        font-size: 22px;
+      .support-card h2 {
+        margin: 0 0 10px;
+        font-size: 24px;
+        line-height: 1.3;
       }
 
-      .panel p {
-        margin: 0 0 12px;
+      .support-card p {
+        margin: 0 0 14px;
+        color: var(--muted);
       }
 
       .mail {
         display: inline-flex;
         align-items: center;
-        min-height: 44px;
+        justify-content: center;
+        min-height: 48px;
         padding: 0 16px;
-        border-radius: 999px;
-        background: var(--accent-soft);
-        color: var(--accent);
-        font-weight: 700;
+        border-radius: 8px;
+        background: #111111;
+        color: #ffffff;
+        font-weight: 900;
+      }
+
+      .policy-list {
+        display: grid;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .policy-list li {
+        padding: 15px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, rgba(37, 185, 255, 0.12), rgba(126, 68, 255, 0.08));
+        color: rgba(10, 16, 38, 0.78);
+        font-size: 15px;
       }
 
       footer {
-        padding: 30px 0 48px;
-        color: var(--muted);
+        padding: 28px 0 42px;
+        background: #ffffff;
+        color: rgba(10, 16, 38, 0.58);
         font-size: 13px;
       }
 
-      @media (max-width: 720px) {
-        .grid {
+      .footer-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-top: 1px solid rgba(8, 54, 115, 0.1);
+        padding-top: 22px;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 14px;
+      }
+
+      @keyframes iconFloat {
+        0%, 100% { transform: translateY(0) rotate(-1deg); }
+        50% { transform: translateY(-12px) rotate(1deg); }
+      }
+
+      @keyframes cloudDrift {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(-24px); }
+      }
+
+      @keyframes palmSway {
+        0%, 100% { rotate: -1deg; }
+        50% { rotate: 3deg; }
+      }
+
+      @keyframes surferBob {
+        0%, 100% { translate: 0 0; }
+        50% { translate: 0 -16px; }
+      }
+
+      @keyframes wavePulse {
+        0%, 100% { scale: 1; }
+        50% { scale: 1.035; }
+      }
+
+      @keyframes cardSurf {
+        0% { translate: 44px 34px; rotate: -3deg; }
+        50% { translate: -16px -16px; rotate: 4deg; }
+        100% { translate: 44px 34px; rotate: -3deg; }
+      }
+
+      @keyframes seaMove {
+        0% { background-position: 0 0, 0 0; }
+        100% { background-position: 0 0, 110px 0; }
+      }
+
+      @keyframes birdFly {
+        0% { translate: 34vw 0; opacity: 0; }
+        10%, 85% { opacity: 1; }
+        100% { translate: -42vw -26px; opacity: 0; }
+      }
+
+      @keyframes cue {
+        0% { transform: translate(-50%, 0); opacity: 1; }
+        100% { transform: translate(-50%, 20px); opacity: 0; }
+      }
+
+      @media (max-width: 980px) {
+        .palm {
+          left: auto;
+          right: 45%;
+          top: 42%;
+          width: 96px;
+          height: 210px;
+        }
+
+        .surfer {
+          right: 3vw;
+          top: 47%;
+          width: 166px;
+        }
+
+        .wave {
+          right: -24%;
+          width: 76vw;
+        }
+
+        .tile-stream {
+          right: -19vw;
+          width: 64vw;
+          opacity: 0.85;
+        }
+
+        .feature-track,
+        .support-grid {
           grid-template-columns: 1fr;
         }
 
-        nav {
-          flex-wrap: wrap;
+        .browser-shot {
+          position: relative;
+          width: 100%;
+          inset: auto !important;
+          margin-bottom: 16px;
+        }
+
+        .journey {
+          min-height: auto;
+        }
+
+        .journey-path {
+          display: none;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .nav {
+          top: 12px;
+          width: calc(100% - 20px);
+        }
+
+        .brand span:not(.brand-mark) {
+          display: none;
+        }
+
+        .nav-links a:not(.nav-cta) {
+          display: none;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .hero-copy {
+          padding: 88px 0 176px;
+          align-content: start;
+        }
+
+        .app-icon {
+          margin-top: 42px;
+        }
+
+        h1 {
+          max-width: min(94vw, 430px);
+          font-size: clamp(34px, 10.6vw, 44px);
+          line-height: 1.16;
+        }
+
+        .subtitle {
+          font-size: 18px;
+        }
+
+        .cloud {
+          top: 17%;
+          right: -18%;
+          width: 70vw;
+          opacity: 0.62;
+        }
+
+        .palm {
+          display: none;
+        }
+
+        .surfer {
+          top: auto;
+          right: 18px;
+          bottom: 18%;
+          width: 138px;
+        }
+
+        .wave {
+          right: -58%;
+          bottom: 8%;
+          width: 108vw;
+          opacity: 0.86;
+        }
+
+        .tile-stream {
+          right: -46vw;
+          bottom: 6%;
+          width: 108vw;
+          height: 40%;
+        }
+
+        .page-card {
+          --size: 58px;
+        }
+
+        .island {
+          left: -38px;
+          bottom: 22%;
+          width: 165px;
+          opacity: 0.58;
+        }
+
+        .section {
+          padding: 66px 0;
+        }
+
+        .footer-row {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.001ms !important;
         }
       }
     </style>
   </head>
   <body>
-    <header class="wrap">
-      <div class="brand">
-        <div class="icon">nii</div>
-        <div>
-          <strong>nii.</strong><br>
-          <span style="color: var(--muted); font-size: 14px;">Support</span>
-        </div>
-      </div>
-      <nav>
+    <div class="progress" aria-hidden="true"></div>
+
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a class="brand" href="#top" aria-label="nii. ホーム">
+        <span class="brand-mark">nii</span>
+        <span>nii.</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">できること</a>
+        <a href="#journey">journii</a>
         <a href="#support">サポート</a>
-        <a href="#privacy">プライバシー</a>
-        <a href="#delete">データ削除</a>
-      </nav>
-    </header>
+        <a class="nav-cta" href="mailto:support@n-ii.jp">お問い合わせ</a>
+      </div>
+    </nav>
 
-    <main>
-      <section class="hero wrap">
-        <h1>nii. のサポート</h1>
-        <p class="lead">nii. は、URL保存、okinii、nextnii、finiish を自分用に記録するためのブラウザアプリです。お問い合わせ、プライバシー、データ削除についてはこちらをご確認ください。</p>
+    <main id="top">
+      <section class="hero" aria-label="nii.">
+        <div class="pixel-stage" aria-hidden="true">
+          <div class="cloud"><span></span><span></span><span></span></div>
+          <div class="palm">
+            <div class="trunk"></div>
+            <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+          </div>
+          <div class="wave"></div>
+          <div class="surfer">
+            <div class="hair"></div>
+            <div class="head"></div>
+            <div class="glasses"></div>
+            <div class="body"></div>
+            <div class="shorts"></div>
+            <div class="arm left"></div>
+            <div class="arm right"></div>
+            <div class="leg left"></div>
+            <div class="leg right"></div>
+            <div class="board"></div>
+          </div>
+          <div class="tile-stream">
+            <i class="page-card"></i>
+            <i class="page-card"></i>
+            <i class="page-card"></i>
+            <i class="page-card"></i>
+            <i class="page-card"></i>
+            <i class="page-card"></i>
+            <i class="page-card"></i>
+            <i class="page-card"></i>
+            <i class="page-card"></i>
+          </div>
+          <div class="island"></div>
+          <div class="sea-band"></div>
+          <div class="birds"><i class="bird"></i><i class="bird"></i><i class="bird"></i></div>
+        </div>
+
+        <div class="hero-copy">
+          <div class="app-icon">nii</div>
+          <h1>あれ？あの動画<br>どこで見たっけ？</h1>
+          <p class="subtitle">ブラウザで自分だけの<span class="stamp">歴史</span>を作ろう</p>
+          <div class="hero-actions" aria-label="主要リンク">
+            <a class="button primary" href="#about">nii. を見る</a>
+            <a class="button" href="#support">サポートへ</a>
+          </div>
+        </div>
+        <div class="scroll-cue" aria-hidden="true"></div>
       </section>
 
-      <section class="grid wrap" aria-label="主要な案内">
-        <article class="card">
-          <h2>URLを保存</h2>
-          <p>okinii と nextnii で、また見たいページを自分用に保存できます。</p>
-        </article>
-        <article class="card">
-          <h2>finiishを記録</h2>
-          <p>ブラウジングの区切りを記録し、あとから見返せます。</p>
-        </article>
-        <article class="card">
-          <h2>データ削除</h2>
-          <p>アプリ内から個別のfiniish削除とアプリデータ削除ができます。</p>
-        </article>
+      <section class="section intro" id="about">
+        <div class="wrap">
+          <h2 class="section-title">流れていくページを、自分だけの島に残す。</h2>
+          <p class="section-lead">nii. は、URL保存、okinii、nextnii、finiish を自分用に記録するためのブラウザアプリです。見つけたもの、あとで見るもの、見終わった区切りを、ひとつの流れとして残せます。</p>
+
+          <div class="feature-track" aria-label="nii. の機能">
+            <article class="feature reveal">
+              <div class="feature-visual"><span>ok</span></div>
+              <h2>okinii</h2>
+              <p>また見たいページを、自分だけのお気に入りとして保存できます。</p>
+            </article>
+            <article class="feature reveal">
+              <div class="feature-visual"><span>next</span></div>
+              <h2>nextnii</h2>
+              <p>今は見ないけれど後で戻りたいページを、軽く退避できます。</p>
+            </article>
+            <article class="feature reveal">
+              <div class="feature-visual"><span>fin</span></div>
+              <h2>finiish</h2>
+              <p>ブラウジングの区切りを記録し、あとから経路ごと見返せます。</p>
+            </article>
+          </div>
+        </div>
       </section>
 
-      <section class="wrap">
-        <article class="panel" id="support">
-          <h2>お問い合わせ</h2>
-          <p>不具合、使い方、データ削除、プライバシーに関するお問い合わせは、以下のメールアドレスまでご連絡ください。</p>
-          <p><a class="mail" href="mailto:support@n-ii.jp">support@n-ii.jp</a></p>
-        </article>
+      <section class="section flow" id="journey">
+        <div class="wrap">
+          <h2 class="section-title">今日見たページが、あとで辿れる journii になる。</h2>
+          <p class="section-lead">探す、見る、保存する、終える。その小さな流れを nii. がまとめて、自分用のブラウジング履歴として残します。</p>
+          <div class="journey" aria-label="journii の流れ">
+            <div class="journey-path" aria-hidden="true"></div>
+            <article class="browser-shot reveal">
+              <strong>見つける</strong>
+              <span></span>
+            </article>
+            <article class="browser-shot reveal">
+              <strong>保存する</strong>
+              <span></span>
+            </article>
+            <article class="browser-shot reveal">
+              <strong>finiishする</strong>
+              <span></span>
+            </article>
+          </div>
+        </div>
+      </section>
 
-        <article class="panel" id="privacy">
-          <h2>プライバシー</h2>
-          <p>nii. は、アプリ機能の提供と同期のために、保存したURL、ページタイトル、ドメイン、finiishの日時、journey steps、匿名ユーザーID、ニックネーム、選択アイコンを保存する場合があります。</p>
-          <p>このデータは第三者広告やトラッキングには使用しません。バックエンドには Supabase を利用します。</p>
-        </article>
+      <section class="section support" id="support">
+        <div class="wrap">
+          <h2 class="section-title">サポートとデータについて</h2>
+          <p class="section-lead">お問い合わせ、プライバシー、利用規約、データ削除に関する案内です。</p>
 
-        <article class="panel" id="delete">
-          <h2>データ削除</h2>
-          <p>個別のfiniishはアプリ内の一覧から削除できます。アプリデータ全体は、アプリ内のプロフィール画面にある削除操作から削除できます。</p>
-          <p>削除に関して不明点がある場合は、<a href="mailto:support@n-ii.jp">support@n-ii.jp</a> までご連絡ください。</p>
-        </article>
+          <div class="support-grid">
+            <article class="support-card">
+              <h2>お問い合わせ</h2>
+              <p>不具合、使い方、データ削除、プライバシーに関するお問い合わせは、以下のメールアドレスまでご連絡ください。</p>
+              <a class="mail" href="mailto:support@n-ii.jp">support@n-ii.jp</a>
+            </article>
+
+            <article class="support-card" id="privacy">
+              <h2>プライバシー</h2>
+              <ul class="policy-list">
+                <li>保存したURL、ページタイトル、ドメイン、finiishの日時、journey steps、匿名ユーザーID、ニックネーム、選択アイコンを保存する場合があります。</li>
+                <li>このデータは第三者広告やトラッキングには使用しません。バックエンドには Supabase を利用します。</li>
+                <li id="delete">個別のfiniishはアプリ内の一覧から削除できます。アプリデータ全体は、アプリ内のプロフィール画面にある削除操作から削除できます。</li>
+              </ul>
+            </article>
+
+            <article class="support-card" id="terms">
+              <h2>利用規約</h2>
+              <p>nii. は Apple の標準利用規約（EULA）を使用します。自動更新サブスクリプションの管理と解約は App Store のアカウント設定から行えます。</p>
+              <a class="mail" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+            </article>
+          </div>
+        </div>
       </section>
     </main>
 
-    <footer class="wrap">
-      <p>© 2026 Shori Kosaka. nii.</p>
+    <footer>
+      <div class="wrap footer-row">
+        <p>© 2026 Shori Kosaka. nii.</p>
+        <div class="footer-links">
+          <a href="#privacy">プライバシー</a>
+          <a href="#terms">利用規約</a>
+          <a href="#delete">データ削除</a>
+          <a href="mailto:support@n-ii.jp">メール</a>
+        </div>
+      </div>
     </footer>
+
+    <script>
+      const root = document.documentElement;
+      const progress = document.querySelector(".progress");
+      const revealTargets = document.querySelectorAll(".reveal");
+
+      const updateScroll = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? window.scrollY / max : 0;
+        progress.style.transform = `scaleX(${Math.min(1, Math.max(0, ratio))})`;
+      };
+
+      const onPointerMove = (event) => {
+        const x = event.clientX / window.innerWidth - 0.5;
+        const y = event.clientY / window.innerHeight - 0.5;
+        root.style.setProperty("--mouse-x", x.toFixed(3));
+        root.style.setProperty("--mouse-y", y.toFixed(3));
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          }
+        });
+      }, { threshold: 0.24 });
+
+      revealTargets.forEach((target) => observer.observe(target));
+      window.addEventListener("scroll", updateScroll, { passive: true });
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      updateScroll();
+    </script>
   </body>
 </html>
